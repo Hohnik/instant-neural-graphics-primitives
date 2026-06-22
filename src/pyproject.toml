@@ -1,0 +1,12 @@
+[project]
+name = "src"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.13"
+dependencies = [
+    "marimo>=0.23.10",
+    "matplotlib>=3.11.0",
+    "numpy>=2.5.0",
+    "pillow>=12.2.0",
+    "torch>=2.12.1",
+]

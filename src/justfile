@@ -1,0 +1,8 @@
+_default:
+  @just --list
+
+generate:
+  uv run main.py
+
+notebook:
+  uv run marimo run notebook.py
