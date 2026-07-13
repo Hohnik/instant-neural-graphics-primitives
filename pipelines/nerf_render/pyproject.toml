@@ -1,0 +1,14 @@
+[project]
+name = "nerf-render"
+version = "0.1.0"
+description = "Render a 3D NeRF scene from `./photos/*`"
+requires-python = ">=3.13"
+dependencies = [
+    "modal>=1.5.2",
+    "taskipy>=1.14.1",
+]
+
+[tool.taskipy.tasks]
+upload = "uv run upload.py"
+render = "modal run --quiet --detach render.py"
+download = "uv run download.py"
