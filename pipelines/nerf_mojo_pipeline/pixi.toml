@@ -1,0 +1,20 @@
+[workspace]
+authors = ["Hohnik <mail@niklashohn.com>"]
+channels = ["https://conda.modular.com/max-nightly", "conda-forge"]
+name = "nerf-mojo-pipeline"
+platforms = ["osx-arm64"]
+version = "0.1.0"
+
+[system-requirements]
+macos = "15.0"
+
+[tasks]
+
+[dependencies]
+mojo = "<1.0.0"
+max = ">=26.3.0.dev2026042817"
+
+[pypi-dependencies]
+numpy = "*"
+torch = ">=2.13.0, <3"
+pillow = ">=12.3.0, <13"
