@@ -24,7 +24,9 @@ def main():
     origins.tofile(DATA_DIR / "ray_origins.bin")
     directions.tofile(DATA_DIR / "ray_directions.bin")
     aabbs.astype(np.float32).tofile(DATA_DIR / "aabbs.bin")
-    binaries.astype(np.float32).tofile(DATA_DIR / "occupancy.bin")  # bool -> float32, simplest for Mojo to read
+    binaries.astype(np.float32).tofile(
+        DATA_DIR / "occupancy.bin"
+    )  # bool -> float32, simplest for Mojo to read
 
     print(f"wrote ray_origins.bin / ray_directions.bin: {origins.shape}")
     print(f"wrote aabbs.bin: {aabbs.shape}")

@@ -21,7 +21,9 @@ def main():
 
     hash_tables.tofile(DATA_DIR / "hash_tables.bin")
     points.tofile(DATA_DIR / "points.bin")
-    print(f"wrote {DATA_DIR / 'hash_tables.bin'}: {hash_tables.shape} {hash_tables.dtype}")
+    print(
+        f"wrote {DATA_DIR / 'hash_tables.bin'}: {hash_tables.shape} {hash_tables.dtype}"
+    )
     print(f"wrote {DATA_DIR / 'points.bin'}: {points.shape} {points.dtype}")
 
 

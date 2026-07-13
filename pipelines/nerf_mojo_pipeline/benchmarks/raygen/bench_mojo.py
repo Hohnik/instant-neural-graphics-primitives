@@ -27,7 +27,9 @@ def main():
         print(result.stderr)
         raise RuntimeError("src/raygen.mojo did not print MEAN_TIME_S")
 
-    print(f"Mojo (Metal): mean {mean_time * 1000:.4f} ms (internally timed, 10 runs, 2 warmup)")
+    print(
+        f"Mojo (Metal): mean {mean_time * 1000:.4f} ms (internally timed, 10 runs, 2 warmup)"
+    )
 
     numpy_time = None
     results_csv = HERE.parent / "results.csv"

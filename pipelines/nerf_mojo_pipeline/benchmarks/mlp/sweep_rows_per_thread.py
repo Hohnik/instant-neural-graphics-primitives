@@ -49,7 +49,9 @@ def run_variant(rows_per_thread: int) -> float:
             return float(line.split()[1])
     print(result.stdout)
     print(result.stderr)
-    raise RuntimeError(f"variant rows_per_thread={rows_per_thread} did not print MEAN_TIME_S")
+    raise RuntimeError(
+        f"variant rows_per_thread={rows_per_thread} did not print MEAN_TIME_S"
+    )
 
 
 def main():
@@ -57,11 +59,13 @@ def main():
     for rpt in CANDIDATES:
         t = run_variant(rpt)
         rows_per_group = 100 * rpt
-        print(f"ROWS_PER_THREAD={rpt:5d}  (rows/group={rows_per_group:6d})  mean={t*1000:8.3f} ms")
+        print(
+            f"ROWS_PER_THREAD={rpt:5d}  (rows/group={rows_per_group:6d})  mean={t * 1000:8.3f} ms"
+        )
         results.append((rpt, t))
 
     best_rpt, best_t = min(results, key=lambda r: r[1])
-    print(f"\nBest: ROWS_PER_THREAD={best_rpt} at {best_t*1000:.3f} ms")
+    print(f"\nBest: ROWS_PER_THREAD={best_rpt} at {best_t * 1000:.3f} ms")
 
     numpy_time = None
     results_csv = HERE.parent / "results.csv"
@@ -71,7 +75,7 @@ def main():
                 numpy_time = float(row["mean_time_s"])
     speedup = (numpy_time / best_t) if numpy_time else 0.0
 
-    sweep_summary = ", ".join(f"{rpt}:{t*1000:.1f}ms" for rpt, t in results)
+    sweep_summary = ", ".join(f"{rpt}:{t * 1000:.1f}ms" for rpt, t in results)
     record(
         phase="phase3_mlp",
         implementation="mojo_fused_rpt_sweep_best",

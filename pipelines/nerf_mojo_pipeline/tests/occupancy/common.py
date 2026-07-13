@@ -76,7 +76,13 @@ def load_camera(frame_index=0, target_width=TOY_WIDTH):
     cx = transforms["cx"] * downscale
     cy = transforms["cy"] * downscale
 
-    return c2w_new.astype(np.float32), np.float32(fx), np.float32(fy), np.float32(cx), np.float32(cy)
+    return (
+        c2w_new.astype(np.float32),
+        np.float32(fx),
+        np.float32(fy),
+        np.float32(cx),
+        np.float32(cy),
+    )
 
 
 def generate_rays(c2w, fx, fy, cx, cy, width=TOY_WIDTH, height=TOY_HEIGHT):
@@ -120,7 +126,9 @@ def ray_aabb_intersect(origins, directions, aabb_lo, aabb_hi):
     return t_near.astype(np.float32), t_far.astype(np.float32)
 
 
-def march_composite_numpy(origins, directions, resolution, aabbs, binaries, max_samples=MAX_SAMPLES):
+def march_composite_numpy(
+    origins, directions, resolution, aabbs, binaries, max_samples=MAX_SAMPLES
+):
     """Reference implementation. Marches max_samples uniform steps between
     the ray/outermost-AABB intersection, masking (not skipping) unoccupied
     samples' contribution - matches how a batched/vectorized CPU or GPU

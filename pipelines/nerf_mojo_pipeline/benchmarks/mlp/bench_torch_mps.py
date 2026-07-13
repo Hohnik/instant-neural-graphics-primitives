@@ -9,7 +9,14 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / "tests" / "mlp"))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from common import HIDDEN_DIM, INPUT_DIM, N_ROWS, OUTPUT_DIM, generate_input, generate_weights
+from common import (
+    HIDDEN_DIM,
+    INPUT_DIM,
+    N_ROWS,
+    OUTPUT_DIM,
+    generate_input,
+    generate_weights,
+)
 from record import record
 
 WARMUP_RUNS = 2

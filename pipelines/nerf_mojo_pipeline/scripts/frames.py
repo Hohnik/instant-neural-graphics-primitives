@@ -43,7 +43,9 @@ def generate_rays_all_frames(width=FRAME_WIDTH, height=FRAME_HEIGHT):
     all_directions = []
     for frame_index in range(n_frames):
         c2w, fx, fy, cx, cy = load_camera(frame_index, target_width=width)
-        origins, directions = generate_rays(c2w, fx, fy, cx, cy, width=width, height=height)
+        origins, directions = generate_rays(
+            c2w, fx, fy, cx, cy, width=width, height=height
+        )
         all_origins.append(origins)
         all_directions.append(directions)
     return np.concatenate(all_origins, axis=0), np.concatenate(all_directions, axis=0)

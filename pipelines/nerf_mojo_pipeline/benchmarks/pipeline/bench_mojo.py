@@ -29,7 +29,9 @@ def main():
         print(result.stderr)
         raise RuntimeError("src/pipeline.mojo did not print MEAN_TIME_S_ALL_FRAMES")
 
-    print(f"Mojo (Metal), 17 real frames: {mean_all:.3f}s total, {mean_per_frame * 1000:.1f}ms/frame")
+    print(
+        f"Mojo (Metal), 17 real frames: {mean_all:.3f}s total, {mean_per_frame * 1000:.1f}ms/frame"
+    )
 
     record(
         phase="phase6_pipeline",
@@ -37,11 +39,13 @@ def main():
         problem_size="17 real camera frames x 400x300 rays x 1024 candidate samples",
         mean_time_s=mean_per_frame,
         num_runs=3,
-        speedup_vs_cpu=float("nan"),  # integration test, not a new algorithm - no baseline to compare against
+        speedup_vs_cpu=float(
+            "nan"
+        ),  # integration test, not a new algorithm - no baseline to compare against
         notes=(
             f"Apple M1 base, 8GB; real poses + real occupancy grid, placeholder sigma/rgb "
             f"(tinycudann packed weights not safely extractable, see MOJO_NGP_PLAN.md SS7); "
-            f"{mean_all:.2f}s for all 17 frames in one dispatch, {mean_per_frame*1000:.1f}ms/frame average; "
+            f"{mean_all:.2f}s for all 17 frames in one dispatch, {mean_per_frame * 1000:.1f}ms/frame average; "
             f"no CPU/MPS baseline recorded for this phase (integration test, not a new algorithm - "
             f"see Phase 5 for the per-algorithm comparison)"
         ),

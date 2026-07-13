@@ -6,7 +6,9 @@ from pathlib import Path
 import numpy as np
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / "tests" / "occupancy"))
+sys.path.insert(
+    0, str(Path(__file__).resolve().parent.parent.parent / "tests" / "occupancy")
+)
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from common import MAX_SAMPLES, N_RAYS, generate_rays, load_camera, load_occupancy_grid
@@ -34,10 +36,20 @@ def occupancy_lookup_torch(points, resolution, aabbs_t, binaries_t, device):
     return occupied
 
 
-def march_composite_torch(origins, directions, resolution, aabbs_t, binaries_t, device, max_samples=MAX_SAMPLES):
+def march_composite_torch(
+    origins,
+    directions,
+    resolution,
+    aabbs_t,
+    binaries_t,
+    device,
+    max_samples=MAX_SAMPLES,
+):
     lo = aabbs_t[-1, :3]
     hi = aabbs_t[-1, 3:]
-    inv_d = 1.0 / torch.where(directions == 0, torch.full_like(directions, 1e-8), directions)
+    inv_d = 1.0 / torch.where(
+        directions == 0, torch.full_like(directions, 1e-8), directions
+    )
     t0 = (lo - origins) * inv_d
     t1 = (hi - origins) * inv_d
     t_min = torch.minimum(t0, t1)
@@ -53,7 +65,9 @@ def march_composite_torch(origins, directions, resolution, aabbs_t, binaries_t, 
     for s in range(max_samples):
         t = t_near + (s + 0.5) * step
         points = origins + directions * t.unsqueeze(-1)
-        occ = occupancy_lookup_torch(points, resolution, aabbs_t, binaries_t, device).to(torch.float32)
+        occ = occupancy_lookup_torch(
+            points, resolution, aabbs_t, binaries_t, device
+        ).to(torch.float32)
 
         r2 = torch.sum(points * points, dim=-1)
         sigma = 4.0 * torch.exp(-r2 * 2.0)
@@ -80,13 +94,17 @@ def main():
     binaries_t = torch.from_numpy(binaries).to(device)
 
     for _ in range(WARMUP_RUNS):
-        march_composite_torch(origins, directions, resolution, aabbs_t, binaries_t, device)
+        march_composite_torch(
+            origins, directions, resolution, aabbs_t, binaries_t, device
+        )
         torch.mps.synchronize()
 
     times = []
     for _ in range(TIMED_RUNS):
         t0 = time.perf_counter()
-        color = march_composite_torch(origins, directions, resolution, aabbs_t, binaries_t, device)
+        color = march_composite_torch(
+            origins, directions, resolution, aabbs_t, binaries_t, device
+        )
         torch.mps.synchronize()
         times.append(time.perf_counter() - t0)
 
@@ -102,7 +120,10 @@ def main():
     results_csv = Path(__file__).resolve().parent.parent / "results.csv"
     with results_csv.open() as f:
         for row in csv.DictReader(f):
-            if row["phase"] == "phase5_occupancy" and row["implementation"] == "numpy_cpu":
+            if (
+                row["phase"] == "phase5_occupancy"
+                and row["implementation"] == "numpy_cpu"
+            ):
                 numpy_time = float(row["mean_time_s"])
     speedup = (numpy_time / mean_time) if numpy_time else 0.0
 

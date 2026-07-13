@@ -6,7 +6,9 @@ from pathlib import Path
 import numpy as np
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / "tests" / "hashenc"))
+sys.path.insert(
+    0, str(Path(__file__).resolve().parent.parent.parent / "tests" / "hashenc")
+)
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from common import (
@@ -106,7 +108,10 @@ def main():
     results_csv = Path(__file__).resolve().parent.parent / "results.csv"
     with results_csv.open() as f:
         for row in csv.DictReader(f):
-            if row["phase"] == "phase2_hashenc" and row["implementation"] == "numpy_cpu":
+            if (
+                row["phase"] == "phase2_hashenc"
+                and row["implementation"] == "numpy_cpu"
+            ):
                 numpy_time = float(row["mean_time_s"])
     speedup = (numpy_time / mean_time) if numpy_time else 0.0
 

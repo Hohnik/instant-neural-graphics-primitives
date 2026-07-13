@@ -39,7 +39,9 @@ def main(mojo_path=None, impl_name="mojo_metal", notes_suffix=""):
         print(result.stderr)
         raise RuntimeError(f"{mojo_path} did not print MEAN_TIME_S")
 
-    print(f"{impl_name} (Metal): mean {mean_time * 1000:.4f} ms (internally timed, 10 runs, 2 warmup)")
+    print(
+        f"{impl_name} (Metal): mean {mean_time * 1000:.4f} ms (internally timed, 10 runs, 2 warmup)"
+    )
 
     numpy_time = None
     results_csv = HERE.parent / "results.csv"

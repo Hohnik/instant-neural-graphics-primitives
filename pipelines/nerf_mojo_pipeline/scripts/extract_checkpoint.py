@@ -39,7 +39,11 @@ DATA_DIR = Path(__file__).resolve().parent.parent / "data" / "occupancy"
 
 
 def main():
-    if not CKPT_PATH.exists() or not TRANSFORMS_PATH.exists() or not DATAPARSER_TRANSFORMS_PATH.exists():
+    if (
+        not CKPT_PATH.exists()
+        or not TRANSFORMS_PATH.exists()
+        or not DATAPARSER_TRANSFORMS_PATH.exists()
+    ):
         sys.exit(
             f"Expected checkpoint/transforms at {CKPT_PATH} / {TRANSFORMS_PATH} / "
             f"{DATAPARSER_TRANSFORMS_PATH}.\nDownload them first, e.g.:\n"
@@ -64,17 +68,27 @@ def main():
         aabbs=aabbs,
         binaries=binaries,
     )
-    print(f"occupancy grid: {binaries.shape} bool, {aabbs.shape[0]} cascaded AABB levels")
-    print(f"  occupied fraction per level: {binaries.reshape(binaries.shape[0], -1).mean(axis=1)}")
+    print(
+        f"occupancy grid: {binaries.shape} bool, {aabbs.shape[0]} cascaded AABB levels"
+    )
+    print(
+        f"  occupied fraction per level: {binaries.reshape(binaries.shape[0], -1).mean(axis=1)}"
+    )
 
     with TRANSFORMS_PATH.open() as f:
         transforms = json.load(f)
     (DATA_DIR / "transforms.json").write_text(json.dumps(transforms))
-    print(f"camera transforms: {len(transforms['frames'])} real frames, "
-          f"intrinsics fl_x={transforms['fl_x']:.1f} w={transforms['w']} h={transforms['h']}")
+    print(
+        f"camera transforms: {len(transforms['frames'])} real frames, "
+        f"intrinsics fl_x={transforms['fl_x']:.1f} w={transforms['w']} h={transforms['h']}"
+    )
 
-    (DATA_DIR / "dataparser_transforms.json").write_text(DATAPARSER_TRANSFORMS_PATH.read_text())
-    print("copied dataparser_transforms.json (maps raw poses into the normalized scene-box space)")
+    (DATA_DIR / "dataparser_transforms.json").write_text(
+        DATAPARSER_TRANSFORMS_PATH.read_text()
+    )
+    print(
+        "copied dataparser_transforms.json (maps raw poses into the normalized scene-box space)"
+    )
 
 
 if __name__ == "__main__":

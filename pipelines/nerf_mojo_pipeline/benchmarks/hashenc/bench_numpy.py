@@ -4,7 +4,9 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / "tests" / "hashenc"))
+sys.path.insert(
+    0, str(Path(__file__).resolve().parent.parent.parent / "tests" / "hashenc")
+)
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from common import N_POINTS, generate_hash_tables, generate_points, hash_encode_numpy

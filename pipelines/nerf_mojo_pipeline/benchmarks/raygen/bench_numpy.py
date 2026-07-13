@@ -4,7 +4,9 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / "tests" / "raygen"))
+sys.path.insert(
+    0, str(Path(__file__).resolve().parent.parent.parent / "tests" / "raygen")
+)
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from common import HEIGHT, N_RAYS, WIDTH, generate_rays_numpy

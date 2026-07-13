@@ -30,14 +30,19 @@ def main():
         print(result.stderr)
         raise RuntimeError("src/occupancy.mojo did not print MEAN_TIME_S")
 
-    print(f"Mojo (Metal): mean {mean_time * 1000:.4f} ms; "
-          f"{evaluated_fraction:.2%} of candidate samples actually evaluated")
+    print(
+        f"Mojo (Metal): mean {mean_time * 1000:.4f} ms; "
+        f"{evaluated_fraction:.2%} of candidate samples actually evaluated"
+    )
 
     numpy_time = None
     results_csv = HERE.parent / "results.csv"
     with results_csv.open() as f:
         for row in csv.DictReader(f):
-            if row["phase"] == "phase5_occupancy" and row["implementation"] == "numpy_cpu":
+            if (
+                row["phase"] == "phase5_occupancy"
+                and row["implementation"] == "numpy_cpu"
+            ):
                 numpy_time = float(row["mean_time_s"])
     speedup = (numpy_time / mean_time) if numpy_time else 0.0
 

@@ -35,7 +35,9 @@ def generate_samples(n_rays=N_RAYS, seed=SEED):
     rng = np.random.default_rng(seed)
     # sigma: density, non-negative, exponential-ish spread typical of a
     # partially-occupied volume (most samples low density, some high).
-    sigma = rng.exponential(scale=2.0, size=(n_rays, SAMPLES_PER_RAY)).astype(np.float32)
+    sigma = rng.exponential(scale=2.0, size=(n_rays, SAMPLES_PER_RAY)).astype(
+        np.float32
+    )
     rgb = rng.uniform(0.0, 1.0, size=(n_rays, SAMPLES_PER_RAY, 3)).astype(np.float32)
     return sigma, rgb
 
@@ -47,7 +49,9 @@ def composite_numpy(sigma, rgb, delta=DELTA):
     one_minus_alpha = 1.0 - alpha
     # T_i = prod_{j<i}(1 - alpha_j); shift so index 0 has T=1 (no prior samples).
     T = np.cumprod(one_minus_alpha, axis=1)
-    T = np.concatenate([np.ones((sigma.shape[0], 1), dtype=np.float32), T[:, :-1]], axis=1)
+    T = np.concatenate(
+        [np.ones((sigma.shape[0], 1), dtype=np.float32), T[:, :-1]], axis=1
+    )
     weight = T * alpha
     color = np.sum(weight[:, :, None] * rgb, axis=1)
     return color.astype(np.float32)

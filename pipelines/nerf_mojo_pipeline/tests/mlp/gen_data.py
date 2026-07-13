@@ -33,8 +33,12 @@ def main():
 
     flat.astype(np.float16).tofile(DATA_DIR / "weights_fp16.bin")
     x.astype(np.float16).tofile(DATA_DIR / "input_fp16.bin")
-    print(f"wrote weights_fp16.bin: {flat.shape} float16 ({flat.astype(np.float16).nbytes} bytes)")
-    print(f"wrote input_fp16.bin: {x.shape} float16 ({x.astype(np.float16).nbytes} bytes)")
+    print(
+        f"wrote weights_fp16.bin: {flat.shape} float16 ({flat.astype(np.float16).nbytes} bytes)"
+    )
+    print(
+        f"wrote input_fp16.bin: {x.shape} float16 ({x.astype(np.float16).nbytes} bytes)"
+    )
 
 
 if __name__ == "__main__":

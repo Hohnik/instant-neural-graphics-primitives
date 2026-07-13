@@ -6,7 +6,12 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import generate_rays, load_camera, load_occupancy_grid, march_composite_numpy
+from common import (
+    generate_rays,
+    load_camera,
+    load_occupancy_grid,
+    march_composite_numpy,
+)
 
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parent.parent
@@ -38,7 +43,9 @@ def main():
     print("Mojo occupancy-marching kernel: correctness check PASSED")
 
     evaluated_fraction = mojo_output[:, 3].mean() / 1024
-    print(f"mean fraction of candidate samples actually evaluated: {evaluated_fraction:.3%}")
+    print(
+        f"mean fraction of candidate samples actually evaluated: {evaluated_fraction:.3%}"
+    )
 
 
 if __name__ == "__main__":

@@ -6,7 +6,9 @@ from pathlib import Path
 import numpy as np
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / "tests" / "raygen"))
+sys.path.insert(
+    0, str(Path(__file__).resolve().parent.parent.parent / "tests" / "raygen")
+)
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from common import CX, CY, FX, FY, HEIGHT, N_RAYS, R_C2W, T_C2W, WIDTH

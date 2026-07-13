@@ -4,14 +4,25 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / "tests" / "occupancy"))
+sys.path.insert(
+    0, str(Path(__file__).resolve().parent.parent.parent / "tests" / "occupancy")
+)
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from common import MAX_SAMPLES, N_RAYS, generate_rays, load_camera, load_occupancy_grid, march_composite_numpy
+from common import (
+    MAX_SAMPLES,
+    N_RAYS,
+    generate_rays,
+    load_camera,
+    load_occupancy_grid,
+    march_composite_numpy,
+)
 from record import record
 
 WARMUP_RUNS = 1
-TIMED_RUNS = 3  # this stage is expensive per-run (1024-step python loop); fewer repeats is fine
+TIMED_RUNS = (
+    3  # this stage is expensive per-run (1024-step python loop); fewer repeats is fine
+)
 
 
 def main():

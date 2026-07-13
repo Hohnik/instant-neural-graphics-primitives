@@ -27,13 +27,18 @@ def main():
         print(result.stderr)
         raise RuntimeError("src/composite.mojo did not print MEAN_TIME_S")
 
-    print(f"Mojo (Metal): mean {mean_time * 1000:.4f} ms (internally timed, 10 runs, 2 warmup)")
+    print(
+        f"Mojo (Metal): mean {mean_time * 1000:.4f} ms (internally timed, 10 runs, 2 warmup)"
+    )
 
     numpy_time = None
     results_csv = HERE.parent / "results.csv"
     with results_csv.open() as f:
         for row in csv.DictReader(f):
-            if row["phase"] == "phase4_composite" and row["implementation"] == "numpy_cpu":
+            if (
+                row["phase"] == "phase4_composite"
+                and row["implementation"] == "numpy_cpu"
+            ):
                 numpy_time = float(row["mean_time_s"])
     speedup = (numpy_time / mean_time) if numpy_time else 0.0
 
