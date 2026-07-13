@@ -41,7 +41,7 @@ def process_and_train():
             "--output-dir", f"{VOL_PATH}/outputs",
             "--data", f"{VOL_PATH}/processed",
             "--viewer.quit-on-train-completion", "True",
-            "--max-num-iterations", "5000",
+            "--max-num-iterations", "30000",
         ],
         check=True,
     )
@@ -57,6 +57,7 @@ def process_and_train():
             "ns-render", "interpolate",
             "--load-config", config_path,
             "--pose-source", "train",
+            "--order-poses", "True",
             "--output-path", f"{VOL_PATH}/renders/output.mp4",
         ],
         check=True,
