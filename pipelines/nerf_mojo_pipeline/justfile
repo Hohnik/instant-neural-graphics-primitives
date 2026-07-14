@@ -1,0 +1,61 @@
+set positional-arguments
+
+# list all recipes
+default:
+    just --list
+
+# install the pixi environment (mojo/max, python deps)
+install:
+    pixi install
+
+# train the model (PyTorch/MPS; optional iteration count for quick probes) then export the Mojo-readable weights
+train iters="3000":
+    KMP_DUPLICATE_LIB_OK=TRUE pixi run python3 training/train.py {{iters}}
+    KMP_DUPLICATE_LIB_OK=TRUE pixi run python3 training/export_weights.py
+
+# train on the real photos at 480x360 with hierarchical importance sampling (~10 min, the sharpest model) then export
+train-hd iters="3000":
+    KMP_DUPLICATE_LIB_OK=TRUE pixi run python3 training/train.py {{iters}} --scene real-hd
+    KMP_DUPLICATE_LIB_OK=TRUE pixi run python3 training/export_weights.py
+
+# train on the synthetic tiny-NeRF lego scene (106 exact-pose views, held-out eval PSNR)
+train-lego iters="3000":
+    KMP_DUPLICATE_LIB_OK=TRUE pixi run python3 training/train.py {{iters}} --scene lego
+
+# re-export the .bin weights + occupancy grid from an existing checkpoint (no retrain)
+export:
+    KMP_DUPLICATE_LIB_OK=TRUE pixi run python3 training/export_weights.py
+
+# profile where a training iteration spends its time (component timings)
+profile:
+    KMP_DUPLICATE_LIB_OK=TRUE pixi run python3 training/profile_train.py
+
+# quick PyTorch-side sanity render of one real camera view (no Mojo)
+render-check:
+    KMP_DUPLICATE_LIB_OK=TRUE pixi run python3 training/render_check.py
+
+# verify src/own_nerf.mojo's point-evaluation matches the numpy reference (training/eval_reference.py prints the expected values)
+verify-kernel:
+    pixi run mojo training/test_eval.mojo
+
+# render the smooth turntable flythrough end to end and encode it to renders/flythrough.mp4
+render-video:
+    pixi run python3 scripts/generate_flythrough_rays.py
+    pixi run mojo src/own_nerf.mojo
+    pixi run python3 scripts/save_flythrough_frames.py
+    pixi run python3 scripts/encode_video.py
+
+# extract real camera poses from the original checkpoint (one-time, see scripts/extract_checkpoint.py)
+extract-checkpoint:
+    pixi run python3 scripts/extract_checkpoint.py
+
+# --- housekeeping ---
+
+format:
+    pixi run ruff format .
+
+lint:
+    pixi run ruff check .
+
+clean:
+    find . -name __pycache__ -not -path "./.pixi/*" -exec rm -rf {} +

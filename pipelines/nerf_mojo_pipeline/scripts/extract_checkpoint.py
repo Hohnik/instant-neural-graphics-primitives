@@ -1,7 +1,6 @@
 """One-time extraction of the REAL, unambiguous parts of the trained
-checkpoint downloaded from the `nerf-data` Modal volume (see
-MOJO_NGP_PLAN.md SS7 Phase 5 for how it was obtained - no retraining, just
-`modal volume get` against an existing 30k-iteration run).
+checkpoint downloaded from the `nerf-data` Modal volume (no retraining,
+just `modal volume get` against an existing 30k-iteration run).
 
 What this pulls out and why:
 - occupancy grid (4 cascaded AABB levels x 128^3 binary occupancy): a
@@ -17,9 +16,8 @@ only defined in tcnn's CUDA source (padding/interleaving tuned for its
 tensor-core kernel) - not safely reverse-engineerable from the Python side,
 and tinycudann itself can't be installed on this machine to check (it's a
 compiled CUDA extension, needs NVIDIA hardware). Getting this wrong would
-silently produce wrong colors, not a crash. See MOJO_NGP_PLAN.md SS7
-Phase 5/6 for the full explanation and how the rest of the pipeline works
-around this gap.
+silently produce wrong colors, not a crash. training/ works around this
+gap by training our own model with a fully known weight layout.
 """
 
 import json

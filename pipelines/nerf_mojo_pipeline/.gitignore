@@ -2,11 +2,14 @@
 .pixi/*
 !.pixi/config.toml
 
-# generated artifacts (regenerate via the gen_data.py / extract_checkpoint.py
-# scripts documented in MOJO_NGP_PLAN.md and each tests/<phase>/ directory)
+# generated artifacts (regenerate via scripts/extract_checkpoint.py and
+# `just train` / `just render-video`)
 __pycache__/
 *.npz
 *.bin
 data/
 renders/
+
+.DS_Store
+.ruff_cache/
 
