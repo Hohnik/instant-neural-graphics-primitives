@@ -1,0 +1,9 @@
+[project]
+name = "mlp-image-reconstruction-pipeline"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.13"
+dependencies = [
+    "pillow>=12.3.0",
+    "torch>=2.13.0",
+]
